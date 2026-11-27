@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecoverEase | Your Recovery Companion</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f8f8;
+      color: #263b3b;
+      line-height: 1.6;
+    }
+
+    header {
+      background: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-bottom: 1px solid #e3eeee;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      color: #0f766e;
+    }
+
+    .logo span {
+      color: #263b3b;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #526565;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #0f9488;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #0f766e, #38a89b);
+      color: white;
+      padding: 55px 8%;
+    }
+
+    .hero-content {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .hero small {
+      background: #ffffff30;
+      padding: 7px 14px;
+      border-radius: 20px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin: 20px 0 10px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #e0f7f4;
+      margin-bottom: 22px;
+    }
+
+    .hero a {
+      display: inline-block;
+      background: white;
+      color: #0f766e;
+      padding: 11px 22px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 35px 20px;
+    }
+
+    .section-heading {
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      font-size: 22px;
+      color: #244343;
+    }
+
+    .section-heading p {
+      color: #788888;
+      font-size: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 38px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #183d3d0a;
+    }
+
+    .stat-card p {
+      color: #718181;
+      font-size: 13px;
+    }
+
+    .stat-card h2 {
+      font-size: 29px;
+      margin: 7px 0;
+      color: #0f766e;
+    }
+
+    .stat-card small {
+      color: #16a085;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 3px 12px #183d3d0a;
+    }
+
+    .panel h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: #829090;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .exercise {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid #edf1f1;
+    }
+
+    .exercise:last-child {
+      border-bottom: none;
+    }
+
+    .exercise h3 {
+      font-size: 15px;
+      color: #284747;
+    }
+
+    .exercise p {
+      font-size: 13px;
+      color: #839090;
+    }
+
+    .exercise label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #0f766e;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #0f9488;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #e6eeee;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #0f9488;
+      border-radius: 20px;
+      transition: width 0.3s;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #657777;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #dce7e7;
+      border-radius: 7px;
+      font: inherit;
+      font-size: 13px;
+      background: white;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #0f9488;
+    }
+
+    .pain-value {
+      color: #0f766e;
+      font-weight: bold;
+    }
+
+    button {
+      width: 100%;
+      background: #0f766e;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #115e59;
+    }
+
+    .message {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #0f766e;
+    }
+
+    .activity-panel {
+      margin-top: 25px;
+    }
+
+    .activity-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #edf1f1;
+      font-size: 13px;
+    }
+
+    .activity-item strong {
+      color: #0f766e;
+    }
+
+    .reminder {
+      background: #e8f6f3;
+      padding: 16px;
+      border-radius: 9px;
+      margin-top: 22px;
+      font-size: 13px;
+      color: #386c65;
+    }
+
+    footer {
+      text-align: center;
+      background: white;
+      padding: 25px;
+      margin-top: 30px;
+      color: #7a8a8a;
+      font-size: 13px;
+    }
+
+    @media(max-width: 750px) {
+      header {
+        padding: 16px 5%;
+      }
+
+      nav {
+        gap: 13px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="logo">Recover<span>Ease</span></div>
+
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#exercises">My Exercises</a>
+      <a href="#progress">Progress</a>
+      <a href="#log">Daily Log</a>
+    </nav>
+  </header>
+
+  <!-- Welcome Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <small>YOUR PERSONAL RECOVERY SPACE</small>
+
+      <h1>Small Steps, Stronger You!</h1>
+
+      <p>
+        Welcome to RecoverEase! Your recovery journey matters.
+        Keep track of your exercises, record how you feel,
+        and celebrate every little achievement along the way.
+      </p>
+
+      <a href="#exercises">Explore My Exercises</a>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- Dashboard -->
+    <section id="dashboard">
+      <div class="section-heading">
+        <h2>Hello! Welcome Back 👋</h2>
+        <p>Here's a little overview of your recovery activity today.</p>
+      </div>
+
+      <div class="stats">
+
+        <div class="stat-card">
+          <p>Exercises Completed</p>
+          <h2 id="completedCount">0 / 8</h2>
+          <small>Keep building your routine!</small>
+        </div>
+
+        <div class="stat-card">
+          <p>Today's Progress</p>
+          <h2 id="progressPercent">0%</h2>
+          <small>Every step counts.</small>
+        </div>
+
+        <div class="stat-card">
+          <p>Today's Wellness</p>
+          <h2>Feeling Good</h2>
+          <small>Remember to listen to your body.</small>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Exercises and Progress -->
+    <div class="content-grid">
+
+      <section class="panel" id="exercises">
+
+        <h2>My Exercise Routine</h2>
+
+        <p class="subtitle">
+          Your daily activity checklist. Follow your therapist-approved plan.
+        </p>
+
+        <div class="exercise">
+          <div>
+            <h3>1. Shoulder Rolls</h3>
+            <p>Gentle shoulder mobility</p>
+          </div>
+          <label>
+            <input type="checkbox" class="exercise-check">
+            Done
+          </label>
+        </div>
+
+        <div class="exercise">
+          <div>
+            <h3>2. Wall Slides</h3>
+            <p>Shoulder movement practice</p>
+          </div>
+          <label>
+            <input type="checkbox" class="exercise-check">
+            Done
+          </label>
+        </div>
+
+        <div class="exercise">
+          <div>
+            <h3>3. Seated Knee Extensions</h3>
+            <p>Controlled knee movement</p>
+          </div>
+          <label>
+            <input type="checkbox" class="exercise-check">
+            Done
+          </label>
+        </div>
+
+        <div class="exercise">
+          <div>
+            <h3>4. Ankle Pumps</h3>
+            <p>Ankle mobility exercise</p>
+          </div>
+          <label>
+            <input type="checkbox" class="exercise-check">
+            Done
+          </label>
+        </div>
+
+        <div class="exercise">
+          <div>
+            <h3>5. Hamstring Stretch</h3>
+            <p>Gentle leg flexibility</p>
+          </div>
+          <label>
+            <input type="checkbox" class="exercise-check">
+            Done
+          </label>
+        </div>
+
+        <div class="exercise">
+          <div>
+            <h3>6. Shoulder Pendulum</h3>
+            <p>Gentle shoulder mobility</p>
+          </div>
+          <label>
+            <input type="checkbox" class="exercise-check">
+            Done
+          </label>
+        </div>
+
+        <div class="exercise">
+          <div>
+            <h3>7. Quadriceps Sets</h3>
+            <p>Thigh muscle activation</p>
+          </div>
+          <label>
+            <input type="checkbox" class="exercise-check">
+            Done
+          </label>
+        </div>
+
+        <div class="exercise">
+          <div>
+            <h3>8. Heel Slides</h3>
+            <p>Gentle knee movement</p>
+          </div>
+          <label>
+            <input type="checkbox" class="exercise-check">
+            Done
+          </label>
+        </div>
+
+        <div class="reminder">
+          <strong>A gentle reminder:</strong>
+          These exercises are examples, not a universal routine.
+          Only perform activities approved for your condition.
+          Stop and consult your physiotherapist if an exercise
+          causes pain or discomfort.
+        </div>
+
+      </section>
+
+      <!-- Progress Section -->
+      <div>
+
+        <section class="panel" id="progress">
+          <h2>My Daily Progress</h2>
+
+          <p class="subtitle">
+            Look at how far you've come today.
+          </p>
+
+          <div class="progress-info">
+            <span>Completed activities</span>
+            <strong id="progressText">0%</strong>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+
+          <p class="subtitle" id="progressMessage">
+            Start with one small step today!
+          </p>
+        </section>
+
+        <!-- Daily Log -->
+        <section class="panel" id="log" style="margin-top:24px">
+
+          <h2>How Are You Feeling?</h2>
+
+          <p class="subtitle">
+            Take a moment to check in with yourself.
+          </p>
+
+          <form id="wellnessForm">
+
+            <div class="form-group">
+              <label for="bodyPart">Area of concern</label>
+
+              <select id="bodyPart" required>
+                <option value="">Select an area</option>
+                <option>Right Knee</option>
+                <option>Left Knee</option>
+                <option>Right Shoulder</option>
+                <option>Left Shoulder</option>
+                <option>Lower Back</option>
+                <option>Ankle</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="painLevel">
+                Discomfort Level:
+                <span class="pain-value" id="painValue">2 / 10</span>
+              </label>
+
+              <input
+                type="range"
+                id="painLevel"
+                min="0"
+                max="10"
+                value="2"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="feeling">How are you feeling today?</label>
+
+              <select id="feeling">
+                <option>Feeling good</option>
+                <option>Feeling okay</option>
+                <option>A little tired</option>
+                <option>Experiencing discomfort</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Your Notes</label>
+
+              <textarea
+                id="notes"
+                rows="3"
+                placeholder="Write about your day or anything you noticed..."
+              ></textarea>
+            </div>
+
+            <button type="submit">Save My Daily Check-in</button>
+
+            <p class="message" id="formMessage"></p>
+
+          </form>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Activity History -->
+    <section class="panel activity-panel">
+      <h2>My Recent Activity</h2>
+
+      <p class="subtitle">
+        A little record of your daily check-ins.
+      </p>
+
+      <div id="activityList">
+        <p class="subtitle">Your saved check-ins will appear here.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 RecoverEase | Your Recovery, Your Journey.</p>
+    <p>Designed to support your rehabilitation journey.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+
+    // Exercise progress tracking
+    const checkboxes = document.querySelectorAll(".exercise-check");
+
+    function updateProgress() {
+
+      const total = checkboxes.length;
+
+      const completed = document.querySelectorAll(
+        ".exercise-check:checked"
+      ).length;
+
+      const percentage = Math.round((completed / total) * 100);
+
+      document.getElementById("completedCount").textContent =
+        completed + " / " + total;
+
+      document.getElementById("progressPercent").textContent =
+        percentage + "%";
+
+      document.getElementById("progressText").textContent =
+        percentage + "%";
+
+      document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+      let message = "Start with one small step today!";
+
+      if (percentage === 100) {
+        message = "Amazing! You've completed all your listed activities!";
+      } else if (percentage >= 50) {
+        message = "You're making progress. Keep going at your own pace!";
+      } else if (percentage > 0) {
+        message = "Good start! Every completed activity counts.";
+      }
+
+      document.getElementById("progressMessage").textContent =
+        message;
+    }
+
+    checkboxes.forEach(function(checkbox) {
+      checkbox.addEventListener("change", updateProgress);
+    });
+
+    // Discomfort slider
+    const painSlider = document.getElementById("painLevel");
+
+    painSlider.addEventListener("input", function() {
+      document.getElementById("painValue").textContent =
+        this.value + " / 10";
+    });
+
+    // Save daily check-in
+    const wellnessForm = document.getElementById("wellnessForm");
+
+    wellnessForm.addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const bodyPart = document.getElementById("bodyPart").value;
+      const pain = painSlider.value;
+      const feeling = document.getElementById("feeling").value;
+      const notes = document.getElementById("notes").value;
+
+      if (!bodyPart) {
+        return;
+      }
+
+      const activityList = document.getElementById("activityList");
+
+      const entry = document.createElement("div");
+      entry.className = "activity-item";
+
+      const title = document.createElement("strong");
+      title.textContent = bodyPart + " — " + pain + "/10 discomfort";
+
+      const details = document.createElement("p");
+      details.textContent = feeling + " | " + (notes || "No extra notes.");
+
+      const date = document.createElement("small");
+      date.textContent = new Date().toLocaleString();
+
+      entry.append(title, details, date);
+
+      const placeholder = activityList.querySelector(".subtitle");
+      if (placeholder) {
+        activityList.innerHTML = "";
+      }
+
+      activityList.prepend(entry);
+
+      document.getElementById("formMessage").textContent =
+        "Your check-in has been added successfully!";
+
+      wellnessForm.reset();
+
+      document.getElementById("painValue").textContent = "2 / 10";
+
+    });
+
+    updateProgress();
+
+  </script>
+
+</body>
+</html>
